@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kite-data"
+version = "0.1.0"
+description = "Dataset loading & normalization for robotics ML — HuggingFace, S3 → canonical Parquet"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Kite ML" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pyarrow>=14.0",
+]
+
+[project.optional-dependencies]
+huggingface = ["huggingface-hub>=0.20"]
+s3 = ["boto3>=1.28"]
+all = ["kite-data[huggingface,s3]"]
+dev = [
+    "kite-data[all]",
+    "pytest>=7.0",
+    "pytest-cov",
+    "ruff",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kite_data"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
