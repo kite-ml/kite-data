@@ -67,3 +67,5 @@ dataset/
 ## License
 
 Apache 2.0
+
+Made by [Kite](https://kiteml.com). To check a LeRobot dataset before you train on it, see [Check a dataset](https://docs.kiteml.com/platform-api/check-a-dataset).
